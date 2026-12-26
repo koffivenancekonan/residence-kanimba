@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Test connexion Supabase</title>
+    <style>
+      body { font-family: Arial, sans-serif; max-width: 640px; margin: 24px auto; padding: 0 16px; line-height: 1.5; }
+      .ok { color: #166534; } .ko { color: #991b1b; } code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; word-break: break-all; }
+    </style>
+    <script src="supabase-config.js"></script>
+  </head>
+  <body>
+    <h1>Test de connexion Supabase</h1>
+    <div id="resultat">Test en cours…</div>
+    <p><small>Page temporaire : supprimez test-supabase.html du dépôt quand l'application fonctionne.</small></p>
+    <script>
+      const r = document.getElementById('resultat');
+      const ligne = (ok, t) => (r.innerHTML += `<p class="${ok ? 'ok' : 'ko'}">${ok ? '✅' : '❌'} ${t}</p>`);
+      (async () => {
+        r.innerHTML = '';
+        const url = (window.KANIMBA_SUPABASE_URL || '').trim();
+        const cle = (window.KANIMBA_SUPABASE_ANON_KEY || '').trim();
+        ligne(!!url, 'Fichier supabase-config.js chargé. URL lue : <code>' + (url || 'VIDE') + '</code>');
+        ligne(!!cle, 'Clé lue : ' + (cle ? '<code>' + cle.slice(0, 18) + '…</code> (' + cle.length + ' caractères)' : 'VIDE'));
+        if (!url || !cle) return;
+        const valeurExemple = /VOTRE|example/i.test(url + cle);
+        ligne(!valeurExemple, valeurExemple ? 'Les valeurs d’exemple n’ont pas été remplacées dans supabase-config.js.' : 'Les valeurs ont bien été remplacées.');
+        ligne(/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(url), 'Forme de l’URL : doit être https://xxxx.supabase.co sans « / » final.');
+        try {
+          const rep = await fetch(url + '/auth/v1/health', { headers: { apikey: cle } });
+          const texte = (await rep.text()).slice(0, 150);
+          ligne(rep.ok, 'Réponse de Supabase : code ' + rep.status + ' <code>' + texte.replace(/</g, '&lt;') + '</code>');
+        } catch (e) {
+          ligne(false, 'Impossible de joindre Supabase (' + e.message + '). Causes : projet en pause, URL fausse, bloqueur de publicités ou VPN.');
+        }
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&family=Roboto+Mono&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css?v=12" />
+    <link rel="stylesheet" href="responsive.css?v=12" />
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.383.0/dist/umd/lucide.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="app.js?v=12" defer></script>
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="favicon.png" />
+    <link rel="shortcut icon" href="favicon.ico" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="theme-color" content="#0F172A" />
+    <script src="pwa-register.js" defer></script>
+    <title>Connexion · Résidence Kanimba</title>
+  </head>
+  <body class="login">
+    <main class="card">
+      <div class="marque">
+        <img src="logo.png" alt="Résidence Kanimba" width="200" height="138" />
+      </div>
+      <h1>Connexion</h1>
+      <p>Connectez-vous pour gérer la résidence.</p>
+      <form id="login">
+        <label>E-mail<input type="email" name="email" required autocomplete="username" /></label>
+        <label
+          >Mot de passe<input type="password" name="mdp" required autocomplete="current-password"
+        /></label>
+        <p id="erreur" role="alert"></p>
+        <button class="btn">Se connecter</button>
+      </form>
+    </main>
+  </body>
+</html>

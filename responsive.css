@@ -1,0 +1,136 @@
+/* Adaptation tablette et smartphone */
+@media (max-width: 900px) {
+  #sidebar {
+    width: min(260px, 85vw);
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition:
+      transform 0.2s,
+      visibility 0.2s;
+  }
+  #sidebar.ouvert {
+    transform: none;
+    visibility: visible;
+  }
+  #sidebar.ouvert ~ .page::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: #0f172a99;
+    z-index: 2;
+  }
+  .page {
+    margin-left: 0;
+  }
+  #menu {
+    display: block;
+  }
+  .deux {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  main,
+  #topbar {
+    padding: 12px;
+  }
+  .profil {
+    display: none;
+  }
+  .recherche {
+    max-width: none;
+  }
+}
+
+@media (max-width: 700px) {
+  h1 {
+    font-size: 22px;
+  }
+  .card {
+    padding: 14px;
+  }
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .stats strong {
+    font-size: 17px;
+  }
+  .entete,
+  .entete > div {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+  .entete .btn.court {
+    width: 100%;
+  }
+  .filtres > *,
+  .filtres label {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+  .etage > span {
+    width: 100%;
+  }
+  .anneau {
+    width: 140px;
+  }
+  dialog {
+    width: 94vw;
+    padding: 16px;
+  }
+
+  /* Tableaux : chaque ligne devient une carte lisible sans défilement horizontal */
+  .scroll {
+    overflow: visible;
+  }
+  table,
+  tbody,
+  tr,
+  td {
+    display: block;
+    white-space: normal;
+  }
+  tr:has(> th) {
+    display: none;
+  }
+  tr {
+    margin-bottom: 10px;
+    padding: 6px 12px;
+    border: 1px solid var(--bord);
+    border-radius: 8px;
+  }
+  td {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 0;
+    border: 0;
+    text-align: right;
+  }
+  td::before {
+    content: attr(data-label);
+    flex-shrink: 0;
+    color: var(--gris);
+    font-weight: 600;
+    text-align: left;
+  }
+  td:last-child {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  td button,
+  .pages button {
+    padding: 9px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&family=Roboto+Mono&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css?v=12" />
+    <link rel="stylesheet" href="responsive.css?v=12" />
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.383.0/dist/umd/lucide.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="app.js?v=12" defer></script>
+    <script src="clients.js?v=12" defer></script>
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="favicon.png" />
+    <link rel="shortcut icon" href="favicon.ico" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="theme-color" content="#0F172A" />
+    <script src="pwa-register.js" defer></script>
+    <title>Clients · Résidence Kanimba</title>
+  </head>
+  <body>
+    <aside id="sidebar"></aside>
+    <div class="page">
+      <header id="topbar"></header>
+      <main>
+        <div class="entete">
+          <h1>Clients</h1>
+          <button class="btn court" id="ajouter">Ajouter un client</button>
+        </div>
+        <section class="card">
+          <div class="filtres">
+            <input
+              id="filtre"
+              type="search"
+              placeholder="Nom, prénom ou identifiant"
+              aria-label="Filtrer les clients"
+            />
+            <select id="statut" aria-label="Statut">
+              <option value="actif">Actifs</option>
+              <option value="inactif">Désactivés</option>
+              <option value="">Tous</option>
+            </select>
+          </div>
+          <div class="scroll"><table id="liste"></table></div>
+          <div class="pages">
+            <button id="prec">Précédent</button><span id="page"></span
+            ><button id="suiv">Suivant</button>
+          </div>
+        </section>
+        <dialog id="edition">
+          <form id="fiche">
+            <h2 id="titre"></h2>
+            <label>Prénom<input name="prenom" required maxlength="40" /></label
+            ><label>Nom<input name="nom" required maxlength="40" /></label>
+            <label
+              >Téléphone<input
+                name="tel"
+                type="tel"
+                required
+                pattern="[0-9+ ]{8,20}"
+                title="8 à 20 chiffres" /></label
+            ><label>E-mail<input name="email" type="email" /></label>
+            <label>Date de naissance<input name="naissance" type="date" /></label
+            ><label>Pièce d’identité (numéro)<input name="piece" maxlength="30" /></label>
+            <div class="actions">
+              <button type="button" class="annuler">Annuler</button
+              ><button class="btn court">Enregistrer</button>
+            </div>
+          </form>
+        </dialog>
+        <dialog id="profil"></dialog>
+        <p id="toast" role="status" hidden></p>
+      </main>
+    </div>
+  </body>
+</html>

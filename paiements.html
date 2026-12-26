@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&family=Roboto+Mono&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css?v=12" />
+    <link rel="stylesheet" href="responsive.css?v=12" />
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.383.0/dist/umd/lucide.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="app.js?v=12" defer></script>
+    <script src="paiements.js?v=12" defer></script>
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="favicon.png" />
+    <link rel="shortcut icon" href="favicon.ico" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="theme-color" content="#0F172A" />
+    <script src="pwa-register.js" defer></script>
+    <title>Paiements · Résidence Kanimba</title>
+  </head>
+  <body>
+    <aside id="sidebar"></aside>
+    <div class="page">
+      <header id="topbar"></header>
+      <main>
+        <div class="entete">
+          <h1>Paiements</h1>
+          <button class="btn court" id="ajouter">Enregistrer un paiement</button>
+        </div>
+        <section class="stats" id="totaux"></section>
+        <section class="card">
+          <div class="filtres">
+            <select id="resident" aria-label="Client"></select
+            ><label>Arrivées du <input id="de" type="date" /></label
+            ><label>au <input id="a" type="date" /></label>
+            <select id="statut" aria-label="État">
+              <option value="">Tous les états</option>
+              <option value="paye">Soldés</option>
+              <option value="acompte">Acomptes</option>
+              <option value="impaye">Impayés</option>
+            </select>
+          </div>
+          <div class="scroll"><table id="liste"></table></div>
+          <div class="pages">
+            <button id="prec">Précédent</button><span id="page"></span
+            ><button id="suiv">Suivant</button>
+          </div>
+        </section>
+        <section class="card">
+          <h2>Dernières transactions</h2>
+          <div class="scroll"><table id="transactions"></table></div>
+        </section>
+        <dialog id="edition">
+          <form id="fiche">
+            <h2>Enregistrer un paiement</h2>
+            <label>Séjour<select name="reservation" required></select></label>
+            <label>Montant (FCFA)<input name="montant" type="number" min="1" required /></label
+            ><label>Date du paiement<input name="date" type="date" required /></label>
+            <label
+              >Mode<select name="mode">
+                <option>Espèces</option>
+                <option>Mobile Money</option>
+                <option>Virement</option>
+                <option>Chèque</option>
+              </select></label
+            >
+            <div class="actions">
+              <button type="button" class="annuler">Annuler</button
+              ><button class="btn court">Enregistrer</button>
+            </div>
+          </form>
+        </dialog>
+        <dialog id="recu"></dialog>
+        <p id="toast" role="status" hidden></p>
+      </main>
+    </div>
+  </body>
+</html>

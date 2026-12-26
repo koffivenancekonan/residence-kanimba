@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&family=Roboto+Mono&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css?v=12" />
+    <link rel="stylesheet" href="responsive.css?v=12" />
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.383.0/dist/umd/lucide.min.js" defer></script>
+    <script src="qrcode.js?v=12" defer></script>
+    <script src="application.js?v=12" defer></script>
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="favicon.png" />
+    <link rel="shortcut icon" href="favicon.ico" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="theme-color" content="#0F172A" />
+    <script src="pwa-register.js" defer></script>
+    <title>Installer l’application · Résidence Kanimba</title>
+  </head>
+  <body class="login">
+    <main class="card">
+      <div class="marque">
+        <img src="logo.png" alt="Résidence Kanimba" width="160" height="110" />
+      </div>
+      <h1>Installer l’application</h1>
+      <p>Ajoutez l’icône Résidence Kanimba sur votre appareil.</p>
+      <div class="onglets" role="group" aria-label="Appareil">
+        <button type="button" data-os="android">Android</button>
+        <button type="button" data-os="ios">iPhone</button>
+        <button type="button" data-os="pc">Ordinateur</button>
+      </div>
+      <button type="button" id="direct" class="btn" hidden>Installer maintenant</button>
+      <a id="apk" class="btn" href="residence-kanimba.apk" download hidden>Télécharger l’application Android (APK)</a>
+      <p id="apk-aide" class="avert" hidden>
+        Après le téléchargement, ouvrez le fichier. Android peut demander d’autoriser l’installation depuis ce
+        navigateur : acceptez, puis installez.
+      </p>
+      <ol id="etapes" class="etapes"></ol>
+      <div class="qr">
+        <p><strong>Depuis un ordinateur : scannez avec le téléphone</strong></p>
+        <div id="qr" aria-label="QR code de l’application"></div>
+        <p><small id="adresse"></small></p>
+        <p id="avert" class="avert" hidden>
+          Vous êtes sur <code>localhost</code> : le téléphone ne peut pas l’ouvrir. Ouvrez cette page avec
+          l’adresse IP du serveur (par exemple <code>http://192.168.1.70/…/application.html</code>).
+        </p>
+      </div>
+      <button type="button" id="raccourci" class="btn court" hidden>Télécharger le raccourci Windows</button>
+      <p><small>L’application a besoin du réseau de la résidence : elle se connecte toujours au serveur.</small></p>
+      <a class="lien" href="index.html">← Retour à la connexion</a>
+    </main>
+  </body>
+</html>

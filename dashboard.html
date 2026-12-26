@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&family=Roboto+Mono&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css?v=12" />
+    <link rel="stylesheet" href="responsive.css?v=12" />
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.383.0/dist/umd/lucide.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="app.js?v=12" defer></script>
+    <script src="dashboard.js?v=12" defer></script>
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="favicon.png" />
+    <link rel="shortcut icon" href="favicon.ico" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="theme-color" content="#0F172A" />
+    <script src="pwa-register.js" defer></script>
+    <title>Tableau de bord · Résidence Kanimba</title>
+  </head>
+  <body>
+    <aside id="sidebar"></aside>
+    <div class="page">
+      <header id="topbar"></header>
+      <main>
+        <h1>Tableau de bord</h1>
+        <p id="etat" role="status">Chargement…</p>
+        <div id="contenu" hidden>
+          <section class="stats" id="stats"></section>
+          <section class="card">
+            <h2>Plan des chambres</h2>
+            <div id="plan"></div>
+            <p id="detail" aria-live="polite">Choisissez une chambre pour voir son détail.</p>
+          </section>
+          <div class="deux">
+            <section class="card">
+              <h2>Revenus encaissés (FCFA)</h2>
+              <div id="revenus"></div>
+            </section>
+            <section class="card">
+              <h2>Taux d’occupation</h2>
+              <div id="occupation"></div>
+            </section>
+          </div>
+          <div class="deux">
+            <section class="card">
+              <h2>Derniers paiements</h2>
+              <div class="scroll"><table id="paiements"></table></div>
+            </section>
+            <section class="card">
+              <h2>Dernières réclamations</h2>
+              <ul id="reclamations"></ul>
+            </section>
+          </div>
+          <section class="card">
+            <h2>Arrivées et départs à venir</h2>
+            <ul id="activites"></ul>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

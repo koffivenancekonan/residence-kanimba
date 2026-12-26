@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&family=Roboto+Mono&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css?v=12" />
+    <link rel="stylesheet" href="responsive.css?v=12" />
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.383.0/dist/umd/lucide.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="app.js?v=12" defer></script>
+    <script src="reclamations.js?v=12" defer></script>
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="favicon.png" />
+    <link rel="shortcut icon" href="favicon.ico" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="theme-color" content="#0F172A" />
+    <script src="pwa-register.js" defer></script>
+    <title>Réclamations · Résidence Kanimba</title>
+  </head>
+  <body>
+    <aside id="sidebar"></aside>
+    <div class="page">
+      <header id="topbar"></header>
+      <main>
+        <div class="entete">
+          <h1>Réclamations</h1>
+          <button class="btn court" id="ajouter">Signaler un problème</button>
+        </div>
+        <section class="card">
+          <div class="filtres">
+            <input
+              id="filtre"
+              type="search"
+              placeholder="Titre, résident ou référence"
+              aria-label="Filtrer les réclamations"
+            />
+            <select id="statut" aria-label="Statut">
+              <option value="">Tous les statuts</option>
+              <option value="en_attente">En attente</option>
+              <option value="en_cours">En cours</option>
+              <option value="resolue">Résolues</option>
+              <option value="rejetee">Rejetées</option>
+            </select>
+          </div>
+          <div class="scroll"><table id="liste"></table></div>
+        </section>
+        <dialog id="edition">
+          <form id="fiche">
+            <h2>Signaler un problème</h2>
+            <label>Client<select name="client" required></select></label
+            ><label>Titre<input name="titre" required maxlength="80" /></label>
+            <label
+              >Description<textarea
+                name="description"
+                required
+                rows="4"
+                maxlength="600"
+              ></textarea></label
+            ><label>Photo (facultative)<input name="photo" type="file" accept="image/*" /></label>
+            <div class="actions">
+              <button type="button" class="annuler">Annuler</button
+              ><button class="btn court">Envoyer</button>
+            </div>
+          </form>
+        </dialog>
+        <dialog id="suivi">
+          <form id="traitement">
+            <h2 id="sujet"></h2>
+            <div id="infos"></div>
+            <label
+              >Statut<select name="statut">
+                <option value="en_attente">En attente</option>
+                <option value="en_cours">En cours de traitement</option>
+                <option value="resolue">Résolue</option>
+                <option value="rejetee">Rejetée</option>
+              </select></label
+            >
+            <label>Intervenant assigné<input name="intervenant" maxlength="60" /></label
+            ><label>Note de suivi<textarea name="note" rows="3" maxlength="300"></textarea></label>
+            <div class="actions">
+              <button type="button" class="annuler">Fermer</button
+              ><button class="btn court">Mettre à jour</button>
+            </div>
+          </form>
+        </dialog>
+        <p id="toast" role="status" hidden></p>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,8 @@
+# Ne jamais publier de secrets
+.env
+*.env
+*service_role*
+*.key
+# Fichiers du système
+.DS_Store
+Thumbs.db
