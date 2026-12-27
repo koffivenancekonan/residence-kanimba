@@ -28,11 +28,17 @@
     const c = cli.find((c) => c.id === id);
     return c ? `${c.prenom} ${c.nom}` : 'Inconnu';
   };
-  const enregistrer = (m) => {
-    sauver('reservations', rsv);
+  const enregistrer = async (m) => {
+    try {
+      await sauver('reservations', rsv);
+    } catch {
+      setTimeout(() => location.reload(), 3000);
+      return false;
+    }
     afficher();
     notifier();
     toast(m);
+    return true;
   };
 
   function afficher() {

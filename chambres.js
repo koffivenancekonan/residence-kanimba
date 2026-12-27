@@ -32,10 +32,16 @@
       .filter(bloquante)
       .filter((r) => r.depart > auj())
       .sort((a, b) => a.arrivee.localeCompare(b.arrivee))[0];
-  const enregistrer = (m) => {
-    sauver('chambres', ch);
+  const enregistrer = async (m) => {
+    try {
+      await sauver('chambres', ch);
+    } catch {
+      setTimeout(() => location.reload(), 3000);
+      return false;
+    }
     afficher();
     toast(m);
+    return true;
   };
 
   function afficher() {

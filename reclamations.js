@@ -24,12 +24,12 @@
   const jour = (d) => new Date(d).toLocaleDateString('fr-FR');
   const auj = () => new Date().toISOString().slice(0, 10);
 
-  // localStorage est limité : on prévient si la photo ne tient pas
-  function enregistrer(message) {
+  async function enregistrer(message) {
     try {
-      sauver('reclamations', rec);
+      await sauver('reclamations', rec);
     } catch {
-      return toast('Stockage plein : réessayez sans photo.'), false;
+      setTimeout(() => location.reload(), 3000);
+      return false;
     }
     afficher();
     notifier();
@@ -92,7 +92,7 @@
       date: auj(),
       suivi: [],
     });
-    if (enregistrer('Réclamation enregistrée.')) $('#edition').close();
+    if (await enregistrer('Réclamation enregistrée.')) $('#edition').close();
     else rec.pop();
   };
 
@@ -112,7 +112,7 @@
     $('#suivi').showModal();
   };
 
-  suivi.onsubmit = (e) => {
+  suivi.onsubmit = async (e) => {
     e.preventDefault();
     const f = suivi.elements,
       statut = f.statut.value,
@@ -120,7 +120,7 @@
     if (statut === 'en_cours' && !intervenant) return alert('Indiquez l’intervenant assigné.');
     Object.assign(courante, { statut, intervenant });
     (courante.suivi ||= []).push({ date: auj(), statut, note: f.note.value.trim() });
-    if (enregistrer('Réclamation mise à jour.')) $('#suivi').close();
+    if (await enregistrer('Réclamation mise à jour.')) $('#suivi').close();
   };
 
   document

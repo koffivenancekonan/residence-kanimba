@@ -25,11 +25,17 @@
     acompte: ['Acompte', 'maintenance'],
     impaye: ['Impayé', 'occupee'],
   };
-  const enregistrer = (m) => {
-    sauver('paiements', pay);
+  const enregistrer = async (m) => {
+    try {
+      await sauver('paiements', pay);
+    } catch {
+      setTimeout(() => location.reload(), 3000);
+      return false;
+    }
     afficher();
     notifier();
     toast(m);
+    return true;
   };
   $('#resident').innerHTML =
     '<option value="">Tous les clients</option>' +
@@ -133,7 +139,7 @@
     const r = rsv.find((x) => x.id === champ('reservation').value);
     champ('montant').value = r ? reste(r) : '';
   };
-  form.onsubmit = (e) => {
+  form.onsubmit = async (e) => {
     e.preventDefault();
     const r = rsv.find((x) => x.id === champ('reservation').value),
       montant = Number(champ('montant').value);
@@ -148,8 +154,7 @@
     };
     pay.push(p);
     $('#edition').close();
-    enregistrer('Paiement enregistré.');
-    recu(p);
+    if (await enregistrer('Paiement enregistré.')) recu(p);
   };
   $('#liste').onclick = (e) => {
     if (e.target.dataset.a) saisir(rsv.find((r) => r.id === e.target.closest('tr').dataset.id));

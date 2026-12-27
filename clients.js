@@ -19,10 +19,16 @@
   const par = (id) => cli.find((c) => c.id === id);
   const complet = (c) => `${c.prenom} ${c.nom}`;
   const sejours = (c) => rsv.filter((r) => r.client === c.id);
-  const enregistrer = (m) => {
-    sauver('clients', cli);
+  const enregistrer = async (m) => {
+    try {
+      await sauver('clients', cli);
+    } catch {
+      setTimeout(() => location.reload(), 3000);
+      return false;
+    }
     afficher();
     toast(m);
+    return true;
   };
 
   function afficher() {
